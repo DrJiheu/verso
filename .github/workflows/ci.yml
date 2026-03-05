@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+jobs:
+  core-build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Architecture Conformance
+        run: npm run architecture:check
+
+      - name: Test
+        run: npm test
+
+      - name: Leak Smoke
+        run: npm run test:leaks
+
+      - name: Build App
+        run: npm run build
+
+      - name: Build Library
+        run: npm run build:lib
+
+      - name: Perf Smoke
+        run: npm run test:perf-smoke
+
+      - name: Perf Smoke 3D
+        run: npm run test:perf-smoke:3d
+
+      - name: Release Readiness (Non-Strict)
+        run: npm run release:check
+
+  browser-regression:
+    needs: core-build-test
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+          - os: ubuntu-latest
+            browser: chrome
+          - os: windows-latest
+            browser: chromium
+          - os: windows-latest
+            browser: msedge
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Playwright Browser
+        shell: pwsh
+        run: |
+          $browser = "${{ matrix.browser }}"
+          $runner = "$env:RUNNER_OS"
+          if ($browser -eq "chromium") {
+            if ($runner -eq "Linux") {
+              npx playwright install --with-deps chromium
+            } else {
+              npx playwright install chromium
+            }
+          } elseif ($browser -eq "chrome") {
+            npx playwright install chrome
+          } elseif ($browser -eq "msedge") {
+            npx playwright install msedge
+          } else {
+            throw "Unsupported browser '$browser'"
+          }
+
+      - name: Visual Regression (${{ matrix.browser }})
+        run: npm run test:visual -- --browser ${{ matrix.browser }} --retries 1 --fail-on-flaky 1
+
+      - name: Picking Regression (${{ matrix.browser }})
+        run: npm run test:picking-regression -- --browser ${{ matrix.browser }} --retries 1 --fail-on-flaky 1
+
+      - name: Export Regression (${{ matrix.browser }})
+        run: npm run test:export-regression -- --browser ${{ matrix.browser }} --retries 1 --fail-on-flaky 1
+
+      - name: Upload Regression Artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-${{ matrix.os }}-${{ matrix.browser }}
+          if-no-files-found: ignore
+          path: |
+            benchmarks/visual-current
+            benchmarks/visual-diffs
+            benchmarks/export-current.json

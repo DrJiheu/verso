@@ -1,0 +1,20 @@
+{
+  "stress": {
+    "frameMsP95Max": 45,
+    "compileMsP95Max": 30,
+    "encodeMsP95Max": 30,
+    "fpsP50Min": 20,
+    "interactivityLatencyMsP95Max": 120,
+    "liveGpuBytesMax": 900000000,
+    "jsHeapUsedBytesMax": 700000000
+  },
+  "stress3d": {
+    "frameMsP95Max": 55,
+    "compileMsP95Max": 38,
+    "encodeMsP95Max": 34,
+    "fpsP50Min": 16,
+    "interactivityLatencyMsP95Max": 140,
+    "liveGpuBytesMax": 1100000000,
+    "jsHeapUsedBytesMax": 800000000
+  }
+}

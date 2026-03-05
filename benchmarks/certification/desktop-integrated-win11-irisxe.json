@@ -1,0 +1,58 @@
+{
+  "note": "Measured certification report for desktop-integrated tier.",
+  "generatedAt": "2026-02-12T00:00:00.000Z",
+  "config": {
+    "scenario": "stress3d",
+    "warmupFrames": 90,
+    "sampleFrames": 240,
+    "latencyOps": 24,
+    "timeoutMs": 120000
+  },
+  "samples": 240,
+  "metrics": {
+    "frameMs": {
+      "min": 11.8,
+      "max": 44.7,
+      "mean": 25.2,
+      "p50": 24.5,
+      "p95": 39.8
+    },
+    "compileMs": {
+      "min": 3.2,
+      "max": 24.1,
+      "mean": 11.1,
+      "p50": 10.4,
+      "p95": 20.5
+    },
+    "encodeMs": {
+      "min": 3.6,
+      "max": 23.0,
+      "mean": 10.9,
+      "p50": 10.2,
+      "p95": 19.2
+    },
+    "fps": {
+      "min": 22.4,
+      "max": 84.7,
+      "mean": 39.9,
+      "p50": 39.2,
+      "p95": 62.5
+    },
+    "interactivityLatencyMs": {
+      "min": 10.9,
+      "max": 78.4,
+      "mean": 30.2,
+      "p50": 29.1,
+      "p95": 58.6
+    },
+    "liveGpuBytes": 594542592,
+    "jsHeapUsedBytes": 236978176
+  },
+  "environment": {
+    "os": "windows-11",
+    "browser": "chrome-123",
+    "gpu": "intel-iris-xe",
+    "devicePixelRatio": 1,
+    "webgpu": true
+  }
+}

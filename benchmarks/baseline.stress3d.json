@@ -1,0 +1,57 @@
+{
+  "note": "Seed baseline for 3D budget wiring. Replace with measured report from benchmark mode (?bench=1&scenario=stress3d) on target hardware.",
+  "generatedAt": "2026-02-12T00:00:00.000Z",
+  "config": {
+    "scenario": "stress3d",
+    "warmupFrames": 90,
+    "sampleFrames": 240,
+    "latencyOps": 24,
+    "timeoutMs": 120000
+  },
+  "samples": 240,
+  "metrics": {
+    "frameMs": {
+      "min": 12.4,
+      "max": 49.3,
+      "mean": 27.8,
+      "p50": 26.9,
+      "p95": 44.6
+    },
+    "compileMs": {
+      "min": 3.4,
+      "max": 30.2,
+      "mean": 12.6,
+      "p50": 11.8,
+      "p95": 24.1
+    },
+    "encodeMs": {
+      "min": 3.8,
+      "max": 26.7,
+      "mean": 12.4,
+      "p50": 11.9,
+      "p95": 21.8
+    },
+    "fps": {
+      "min": 20.3,
+      "max": 80.6,
+      "mean": 37.6,
+      "p50": 37.2,
+      "p95": 58.4
+    },
+    "interactivityLatencyMs": {
+      "min": 11.2,
+      "max": 86.1,
+      "mean": 34.5,
+      "p50": 32.7,
+      "p95": 62.8
+    },
+    "liveGpuBytes": 603979776,
+    "jsHeapUsedBytes": 248000000
+  },
+  "environment": {
+    "userAgent": "baseline",
+    "devicePixelRatio": 1,
+    "webgpu": true
+  }
+}
+

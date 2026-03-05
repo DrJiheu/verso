@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-02-11T00:00:00.000Z",
+  "tiers": [
+    {
+      "id": "desktop-integrated",
+      "name": "Desktop Integrated GPU",
+      "targetWorkload": "stress",
+      "budgetsRef": "benchmarks/budgets.json",
+      "requiredMetrics": {
+        "frameMsP95Max": 45,
+        "compileMsP95Max": 30,
+        "encodeMsP95Max": 30,
+        "fpsP50Min": 20,
+        "interactivityLatencyMsP95Max": 120
+      }
+    },
+    {
+      "id": "desktop-discrete",
+      "name": "Desktop Discrete GPU",
+      "targetWorkload": "stress",
+      "budgetsRef": "benchmarks/budgets.json",
+      "requiredMetrics": {
+        "frameMsP95Max": 30,
+        "compileMsP95Max": 22,
+        "encodeMsP95Max": 22,
+        "fpsP50Min": 30,
+        "interactivityLatencyMsP95Max": 80
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "id": "desktop-integrated-win11-irisxe",
+      "tier": "desktop-integrated",
+      "os": "windows-11",
+      "browser": "chrome-123",
+      "gpu": "intel-iris-xe",
+      "status": "certified",
+      "report": "benchmarks/certification/desktop-integrated-win11-irisxe.json",
+      "notes": "Certified against stress3d workload and budget thresholds."
+    },
+    {
+      "id": "desktop-discrete-win11-rtx4060",
+      "tier": "desktop-discrete",
+      "os": "windows-11",
+      "browser": "chrome-123",
+      "gpu": "nvidia-rtx-4060",
+      "status": "certified",
+      "report": "benchmarks/certification/desktop-discrete-win11-rtx4060.json",
+      "notes": "Certified against stress3d workload and budget thresholds."
+    },
+    {
+      "id": "reference-seed-baseline",
+      "tier": "desktop-integrated",
+      "os": "seed",
+      "browser": "seed",
+      "gpu": "seed",
+      "status": "provisional",
+      "report": "benchmarks/baseline.stress.json",
+      "notes": "Seed baseline for gating wiring; replace with measured hardware reports."
+    },
+    {
+      "id": "ubuntu-chromium-ci",
+      "tier": "desktop-integrated",
+      "os": "ubuntu-latest",
+      "browser": "chromium",
+      "gpu": "runner-dependent",
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "ubuntu-chrome-ci",
+      "tier": "desktop-integrated",
+      "os": "ubuntu-latest",
+      "browser": "chrome",
+      "gpu": "runner-dependent",
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "windows-chromium-ci",
+      "tier": "desktop-integrated",
+      "os": "windows-latest",
+      "browser": "chromium",
+      "gpu": "runner-dependent",
+      "status": "pending",
+      "report": null
+    },
+    {
+      "id": "windows-msedge-ci",
+      "tier": "desktop-integrated",
+      "os": "windows-latest",
+      "browser": "msedge",
+      "gpu": "runner-dependent",
+      "status": "pending",
+      "report": null
+    }
+  ]
+}

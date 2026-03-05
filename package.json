@@ -1,0 +1,68 @@
+{
+  "name": "@drjiheu/verso",
+  "private": false,
+  "version": "0.1.0",
+  "type": "module",
+  "module": "./dist/lib/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/lib/index.js"
+    }
+  },
+  "files": [
+    "dist/lib",
+    "dist/types",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "dev": "vite",
+    "docs:dev": "vite --open /docs.html",
+    "docs:plots:generate": "node tools/docs/generate-phase25-plot-pages.mjs",
+    "build": "tsc && vite build",
+    "docs:build": "vite build --config vite.docs.config.ts",
+    "preview": "vite preview",
+    "docs:preview": "vite preview --open /docs.html",
+    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:smoke": "vitest run src/tests/vitest/interaction_scale.spec.ts src/tests/vitest/interaction_lifecycle.spec.ts src/tests/vitest/interaction_leak.spec.ts src/tests/vitest/axis_labels_lifecycle.spec.ts src/tests/vitest/interaction_spatial_index.spec.ts src/tests/vitest/annotation_coord_transform.spec.ts src/tests/vitest/annotation_hit_dense.spec.ts",
+    "test:leaks": "vitest run src/tests/vitest/interaction_leak.spec.ts src/tests/vitest/axis_labels_lifecycle.spec.ts",
+    "test:perf-smoke": "node tools/bench/check-budgets.mjs --report benchmarks/baseline.stress.json --budgets benchmarks/budgets.json",
+    "test:perf-smoke:3d": "node tools/bench/check-budgets.mjs --report benchmarks/baseline.stress3d.json --budgets benchmarks/budgets.json",
+    "test:visual": "node tools/visual/run-visual-regression.mjs",
+    "test:visual:phase25": "node tools/visual/run-visual-regression.mjs --matrix phase25",
+    "test:3d-smoke": "node tools/visual/run-3d-smoke.mjs",
+    "test:visual:update": "node tools/visual/run-visual-regression.mjs --update",
+    "test:picking-regression": "node tools/visual/run-picking-regression.mjs",
+    "test:export-regression": "node tools/visual/run-export-regression.mjs",
+    "test:export-regression:update": "node tools/visual/run-export-regression.mjs --update",
+    "architecture:check": "node tools/architecture/check-canonical-path.mjs",
+    "bench": "vite --host --open \"/?bench=1\"",
+    "bench:3d": "vite --host --open \"/?bench=1&scenario=stress3d\"",
+    "bench:check": "node tools/bench/check-budgets.mjs",
+    "release:api-freeze": "node tools/release/check-api-freeze.mjs",
+    "release:api-freeze:update": "node tools/release/check-api-freeze.mjs --update",
+    "release:check": "node tools/release/check-v1-readiness.mjs",
+    "release:check:v1": "node tools/release/check-v1-readiness.mjs --require-version 1.0.0 --strict-tier-cert --strict-certified-reports"
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.69",
+    "jsdom": "^26.1.0",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.56.1",
+    "pngjs": "^7.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "harfbuzzjs": "^0.3.2",
+    "jspdf": "^4.1.0",
+    "svg2pdf.js": "^2.7.0"
+  }
+}

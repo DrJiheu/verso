@@ -1,0 +1,56 @@
+{
+  "note": "Seed baseline for budget wiring. Replace with measured report from benchmark mode on target hardware.",
+  "generatedAt": "2026-02-10T00:00:00.000Z",
+  "config": {
+    "scenario": "stress",
+    "warmupFrames": 90,
+    "sampleFrames": 240,
+    "latencyOps": 24,
+    "timeoutMs": 120000
+  },
+  "samples": 240,
+  "metrics": {
+    "frameMs": {
+      "min": 10.9,
+      "max": 42.7,
+      "mean": 23.5,
+      "p50": 22.1,
+      "p95": 36.8
+    },
+    "compileMs": {
+      "min": 2.2,
+      "max": 21.5,
+      "mean": 9.7,
+      "p50": 9.1,
+      "p95": 16.4
+    },
+    "encodeMs": {
+      "min": 3.1,
+      "max": 24.8,
+      "mean": 10.8,
+      "p50": 10.1,
+      "p95": 18.3
+    },
+    "fps": {
+      "min": 23.4,
+      "max": 91.7,
+      "mean": 43.2,
+      "p50": 45.2,
+      "p95": 69.0
+    },
+    "interactivityLatencyMs": {
+      "min": 9.8,
+      "max": 70.2,
+      "mean": 28.4,
+      "p50": 26.3,
+      "p95": 49.7
+    },
+    "liveGpuBytes": 442368000,
+    "jsHeapUsedBytes": 183500000
+  },
+  "environment": {
+    "userAgent": "baseline",
+    "devicePixelRatio": 1,
+    "webgpu": true
+  }
+}
